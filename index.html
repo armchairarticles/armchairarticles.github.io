@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y5JlG5M35jTBtk+tVWs17xrTB28x3lCGAhyezMTNsAc=' 'sha256-sBh3LLNDIaZHeY47XZg0xqwXpCJc21cf9h7NajLbui0=' 'sha256-QamKTxbLFXYbE1j3feB1kwNain+xv6mez9IGSubePOo='; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://images-assets.nasa.gov; connect-src 'self' https://images-api.nasa.gov; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="20261231214640">
+<meta name="version" content="20261231233318">
 <title>Armchair Articles</title>
 <meta name="color-scheme" content="light dark">
 <script>/* the theme is the same as on the device until the reader picks one on the site */ { let look; try { look = localStorage.look; } catch (e) {} if (look ? look === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.dataset.theme = 'dark'; }</script>
@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.ico?9" sizes="16x16 20x20 24x24 32x32 48x48 96x96">
 <link rel="apple-touch-icon" href="icon-180.png?9">
 <script>/* the tab icon is black on a light device theme and white on a dark one. Two files, because a browser keeps an icon by its address and would show the one from the theme before */ { const night = matchMedia('(prefers-color-scheme:dark)'), icons = () => document.querySelectorAll('link[rel=icon]').forEach(l => l.href = l.getAttribute('href').replace(/(-dark)?\.ico/, night.matches ? '-dark.ico' : '.ico')); icons(); night.addEventListener('change', icons); }</script>
-<link rel="stylesheet" href="style.css?v=20261231214640">
+<link rel="stylesheet" href="style.css?v=20261231233318">
 </head>
 <body class="front">
 <!-- the name of the site as two shapes, 1000 units in one size of the font: Noto Serif Display 450. The big title, the logo and the way between them are drawn from it, see header.css -->
@@ -64,6 +64,6 @@
 <div id="haze" class="sheet"></div>
 <div id="load" role="status" aria-label="Loading"><i></i></div>
 
-<script src="app.js?v=20261231214640"></script>
+<script src="app.js?v=20261231233318"></script>
 </body>
 </html>
