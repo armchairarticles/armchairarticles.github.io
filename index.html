@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- the browser loads and runs only what is listed here. Rules and the list of addresses: rules/global-check.md. After a change in a script inside this file its sha256 has to change too, the check prints the new one -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y5JlG5M35jTBtk+tVWs17xrTB28x3lCGAhyezMTNsAc=' 'sha256-b5g/c1kzCjhHOy+TISh2DEmBSVNCOplb+R/TTD8Zals=' 'sha256-QamKTxbLFXYbE1j3feB1kwNain+xv6mez9IGSubePOo='; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://images-assets.nasa.gov; connect-src 'self' https://images-api.nasa.gov; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="20261231151328">
+<meta name="version" content="20261231154528">
 <title>Armchair Articles</title>
 <meta name="color-scheme" content="light dark">
 <script>/* the theme is the same as on the device until the reader picks one on the site */ { let look; try { look = localStorage.look; } catch (e) {} if (look ? look === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.dataset.theme = 'dark'; }</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..600;1,500..600&family=Noto+Serif+Display:wdth,wght@62.5..100,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400&display=swap">
+<script>/* what the first screen needs starts to load at once, before the code of the site has arrived: the picture on the home page, or the Russian letters of an article. The picture is chosen in the same way as in home.js, otherwise it would load twice */ { const add = o => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload' }, o)); if (location.hash.length < 2) add({ as: 'image', imageSrcset: 'media/web/visor-900.webp?5 900w, media/web/visor.webp?5 1700w', imageSizes: '700px', fetchPriority: 'high' }); else for (const f of ['display-cyrillic', 'serif-cyrillic', 'serif-latin']) add({ as: 'font', type: 'font/woff2', crossOrigin: '', href: `fonts/${f}.woff2` }); }</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin.woff2" crossorigin>
 <link rel="icon" href="icon.ico?9" sizes="16x16 20x20 24x24 32x32 48x48 96x96">
 <link rel="apple-touch-icon" href="icon-180.png?9">
 <script>/* the tab icon is black on a light device theme and white on a dark one. Two files, because a browser keeps an icon by its address and would show the one from the theme before */ { const night = matchMedia('(prefers-color-scheme:dark)'), icons = () => document.querySelectorAll('link[rel=icon]').forEach(l => l.href = l.getAttribute('href').replace(/(-dark)?\.ico/, night.matches ? '-dark.ico' : '.ico')); icons(); night.addEventListener('change', icons); }</script>
-<link rel="stylesheet" href="style.css?v=20261231151328">
+<link rel="stylesheet" href="style.css?v=20261231154528">
 </head>
 <body class="front">
 <header id="mast"><div class="head"><a id="logo" href="#" aria-label="Armchair Articles, home"><span>Armchair</span> <span>Articles</span></a></div></header>
@@ -58,6 +60,6 @@
 </div>
 <div id="dusk" class="sheet"></div>
 
-<script src="app.js?v=20261231151328"></script>
+<script src="app.js?v=20261231154528"></script>
 </body>
 </html>
