@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-register="641750c1">
 <head>
 <!-- the template of every page. scripts/page.js fills in what differs: the title, the card for chats, what loads first and the list of the articles -->
 <meta charset="utf-8">
 <!-- the browser loads and runs only what is listed here. Rules and the list of addresses: rules/global-check.md. After a change in a script inside this file its sha256 has to change too, the check prints the new one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y5JlG5M35jTBtk+tVWs17xrTB28x3lCGAhyezMTNsAc=' 'sha256-hNZ8xRW5hEibh+kjINug6H26YbujAiMZlIcAeqOcLcs='; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://images-assets.nasa.gov; connect-src 'self' https://images-api.nasa.gov; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y5JlG5M35jTBtk+tVWs17xrTB28x3lCGAhyezMTNsAc=' 'sha256-pq3nTP+8QxrraGJbV/zybYaYaC10n1VI7wRpOAZjH1s=' 'sha256-hNZ8xRW5hEibh+kjINug6H26YbujAiMZlIcAeqOcLcs='; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://images-assets.nasa.gov; connect-src 'self' https://images-api.nasa.gov; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="20270101205619">
+<meta name="version" content="20270101224857">
 <title>Have Americans Been to the Moon? · Armchair Articles</title>
 <meta name="description" content="27 December 2026, 14 chapters (RU)">
 <meta property="og:site_name" content="Armchair Articles">
@@ -25,12 +25,13 @@
 <link rel="preload" as="fetch" href="../articles/moon/v1.json?7eabea78" crossorigin>
 <meta name="color-scheme" content="light dark">
 <script>/* the theme is the same as on the device until the reader picks one on the site */ { let look; try { look = localStorage.look; } catch (e) {} if (look ? look === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.dataset.theme = 'dark'; }</script>
+<script>/* a phone loses its connection for a moment all the time. The photos and the articles are asked for again by the code of the site, and here the code and its styles themselves: one lost answer left an empty page for good */ { let pause = 250; addEventListener('error', e => { const lost = e.target; if (!lost.matches?.('script[src],link[rel=stylesheet]')) return; if ((pause *= 2) > 9000) { const p = document.createElement('p'), a = document.createElement('a'); p.className = 'lost'; a.href = ''; a.textContent = 'Try again'; p.append('The site did not load. ', a); return document.body.append(p); } setTimeout(() => { const again = document.createElement(lost.localName); for (const { name, value } of lost.attributes) again.setAttribute(name, value); lost.replaceWith(again); }, pause); }, true); }</script>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/title-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/label-latin.woff2" crossorigin>
 <link rel="icon" href="../icon.ico?9" sizes="16x16 20x20 24x24 32x32 48x48 96x96">
 <link rel="apple-touch-icon" href="../icon-180.png?9">
 <script>/* the tab icon is black on a light device theme and white on a dark one. Two files, because a browser keeps an icon by its address and would show the one from the theme before. Both icons get a full address at once: the address of the page changes while the reader goes around, and a short one would lead to another folder */ { const night = matchMedia('(prefers-color-scheme:dark)'), icons = () => document.querySelectorAll('link[rel$=icon]').forEach(l => l.href = l.href.replace(/(-dark)?\.ico/, night.matches ? '-dark.ico' : '.ico')); icons(); night.addEventListener('change', icons); }</script>
-<link rel="stylesheet" href="../style.css?v=20270101205619">
+<link rel="stylesheet" href="../style.css?v=20270101224857">
 </head>
 <body class="front">
 <!-- the name of the site as two shapes, 1000 units in one size of the font: Noto Serif Display 450. The big title, the logo and the way between them are drawn from it, see header.css -->
@@ -38,14 +39,15 @@
 <div id="hood"><header id="mast"><div class="head"><a id="logo" href=".././" aria-label="Armchair Articles, home"><span><svg viewBox="0 0 4663 950" aria-hidden="true"><use href="#armchair"/></svg></span> <span><svg viewBox="0 0 3698 950" aria-hidden="true"><use href="#articles"/></svg></span></a></div></header></div>
 <div id="room"></div>
 
-<section id="cover" lang="en" hidden>
+<section id="cover" role="main" lang="en" hidden>
   <h1><a href=".././" aria-label="Armchair Articles"><span><svg viewBox="0 0 4663 950" aria-hidden="true"><use href="#armchair"/></svg></span> <span><svg viewBox="0 0 3698 950" aria-hidden="true"><use href="#articles"/></svg></span></a></h1>
   <div id="shelf"><div id="row"></div></div>
-  <p id="about"><b></b><span></span></p>
-  <button id="below" type="button" aria-label="Search"><span>Swipe to search</span></button>
+  <p id="about" aria-hidden="true"><b></b><span></span></p>
+  <button id="below" type="button"><span>Swipe to search</span></button>
 </section>
 
 <main id="main"></main>
+<noscript><p class="lost">This site needs JavaScript to show its articles.</p></noscript>
 
 <div id="veil" class="sheet" hidden></div>
 <div id="fan">
@@ -82,7 +84,7 @@
 <div id="load" role="status" aria-label="Loading"><i></i></div>
 
 <!-- the list of the articles, written in by scripts/page.js -->
-<script type="application/json" id="list">[{"id":"moon","version":1,"first":true,"title":"Have Americans Been to the Moon?","words":"have americans humans people usa been to the moon? apollo nasa kubrick были ли люди на луне? аполлон наса кубрик","date":["2026-12-27","27 December 2026"],"language":"ru","chapters":14,"cover":{"photo":"visor","at":"60%","size":[1700,1700]},"file":"articles/moon/v1.json?7eabea78","search":"articles/moon/v1.search.json?1cc2542b"}]</script>
-<script src="../app.js?v=20270101205619"></script>
+<script type="application/json" id="list">[{"id":"moon","version":1,"first":true,"title":"Have Americans Been to the Moon?","words":"have americans humans people usa been to the moon? apollo nasa kubrick были ли люди на луне? аполлон наса кубрик","date":["2026-12-27","27 December 2026"],"language":"ru","chapters":14,"cover":{"photo":"visor","large":"media/web/moon-cover.webp?b08618da","small":"media/web/moon-cover-400.webp?bbaab642"},"file":"articles/moon/v1.json?7eabea78","search":"articles/moon/v1.search.json?1cc2542b"}]</script>
+<script src="../app.js?v=20270101224857"></script>
 </body>
 </html>
